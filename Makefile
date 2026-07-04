@@ -12,13 +12,13 @@ LIB_OBJ := $(LIB_SRC:.c=.o)
 
 .PHONY: all clean
 
-all: libwaymini.a example waymini
+all: libwaymini.a test waymini
 
 libwaymini.a: $(LIB_OBJ)
 	ar rcs $@ $^
 
-example: example.c libwaymini.a
-	$(CC) $(CFLAGS) -o $@ example.c -L. -lwaymini $(LDFLAGS)
+test: test.cpp libwaymini.a
+	g++ $(CFLAGS) -o $@ test.cpp -L. -lwaymini $(LDFLAGS)
 
 waymini: waymini_standalone.c waymini.c xdg-shell-client-protocol.c
 	$(CC) $(CFLAGS) -o $@ waymini_standalone.c waymini.c xdg-shell-client-protocol.c $(LDFLAGS)
@@ -27,7 +27,7 @@ waymini: waymini_standalone.c waymini.c xdg-shell-client-protocol.c
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 clean:
-	rm -f $(LIB_OBJ) libwaymini.a example waymini
+	rm -f $(LIB_OBJ) libwaymini.a test waymini
 
 xdg-shell-client-protocol.c xdg-shell-client-protocol.h: gen-protocols.sh
 	bash gen-protocols.sh
