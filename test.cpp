@@ -324,6 +324,9 @@ namespace UwU {
           printf("splitTop\n");
           Helpers::bresenham(mid.y - top.y, mid.x, height - 1, btm.x, splitBound);
           printf("splitBtm\n");
+          for (uint16_t i = 0; i < height; i++) {
+          	printf("(%u, %u)\n", i, splitBound[i]);
+          }
           for (uint32_t i = 0; i < height; i++) {
             for (uint32_t x = (uint32_t)splitBound[i]; x <= (uint32_t)longBound[i]; x++) {
               putPixel(x, i + (uint32_t)top.y, color.r, color.g, color.b, color.a);
@@ -412,7 +415,7 @@ int main(void) {
   // draw.rectangleGradient(UwU::Coord2(200, 200), UwU::Coord2(600, 400), red, blue, alpha, red);
 
   // draw.trapezoid(UwU::Trapezoid(300, 400, 360, 380, 600, 400), green);
-  draw.triangle(UwU::Triangle(280, 100, 240, 100, 320, 300), green);
+  draw.triangle(UwU::Triangle(280, 100, 240, 290, 320, 300), green);
 
 
   draw.point(UwU::Coord2(387, 43), green);
