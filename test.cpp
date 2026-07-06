@@ -402,7 +402,7 @@ int main(void) {
   draw.rectangleGradient(UwU::Coord2(200, 200), UwU::Coord2(600, 400), red, blue, alpha, red);
 
   draw.trapezoid(UwU::Trapezoid(300, 400, 360, 380, 600, 400), green);
-  draw.triangle(UwU::Triangle(200, 100, 240, 100, 320, 300), green);
+  draw.triangle(UwU::Triangle(280, 100, 240, 100, 320, 300), green);
 
 
   draw.point(UwU::Coord2(387, 43), green);
