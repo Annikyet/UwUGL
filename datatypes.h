@@ -28,4 +28,13 @@ namespace UwU {
     uint16_t xr0;
     uint16_t xr1;
   };
+
+  struct Buffer {
+    Buffer(uint8_t* pixels, uint16_t stride, uint16_t height, uint16_t width);
+    Buffer();
+    uint8_t* pixels;
+    uint16_t stride;
+    uint16_t height;
+    uint16_t width;
+  };
 }
